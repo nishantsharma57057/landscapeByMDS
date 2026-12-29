@@ -28,3 +28,8 @@ Copy .env.example to .env.local to override the public contact details, showroom
 - public/collections/ — generated furnishing style-reference images
 
 Replace the illustrative photos with verified showroom product photography as it becomes available.
+
+## Design system and 3D studio
+The frontend uses locally bundled Bodoni Moda and Manrope variable fonts, a monochrome interface, a responsive typographic scale, staggered collection layouts and reduced-motion-aware micro-interactions. Product photos retain their original colours.
+
+The interactive room studio is available on Home and Interiors. It lazily loads Three.js near the viewport and renders on demand. Visitors can change three catalogue wallpaper designs, upholstery tones and floor finishes and rotate/zoom the conceptual room. Their chosen look is carried into the enquiry form. Devices without functional WebGL receive a room-image fallback. The model is illustrative, not a dimensional or exact product configurator.
