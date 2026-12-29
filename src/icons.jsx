@@ -1,5 +1,9 @@
 import React from 'react';
 const paths={
+ grid:<><rect x="3" y="3" width="7" height="7" rx=".8"/><rect x="14" y="3" width="7" height="7" rx=".8"/><rect x="3" y="14" width="7" height="7" rx=".8"/><rect x="14" y="14" width="7" height="7" rx=".8"/></>,
+ layers:<><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></>,
+ sofa:<><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M4 19v2m16-2v2"/><path d="M3 10a2 2 0 0 1 2 2v3h14v-3a2 2 0 0 1 4 0v5a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2Z"/></>,
+
  arrow:<><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></>,
  diagonal:<><path d="M7 17 17 7"/><path d="M7 7h10v10"/></>,
  chevron:<path d="m9 18 6-6-6-6"/>, left:<path d="m15 18-6-6 6-6"/>,

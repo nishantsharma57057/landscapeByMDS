@@ -146,9 +146,9 @@ function makeRoom(scene){
  return {mural,muralMat,upholstery,rugMat,updateFloor,lampMat,lampLight};
 }
 
-export default function RoomScene({wall,wallMode,sofa,floor,lighting,depthOfField,command,onReady,onUnavailable,onWallStatus,onDepthUnavailable}){
- const host=useRef(null),api=useRef(null),modeRef=useRef(wallMode);
- modeRef.current=wallMode;
+export default function RoomScene({wall,wallDensity,sofa,floor,lighting,depthOfField,command,onReady,onUnavailable,onWallStatus,onDepthUnavailable}){
+ const host=useRef(null),api=useRef(null),densityRef=useRef(wallDensity);
+ densityRef.current=wallDensity;
  const callbacks=useRef({onReady,onUnavailable,onWallStatus,onDepthUnavailable});callbacks.current={onReady,onUnavailable,onWallStatus,onDepthUnavailable};
  useEffect(()=>{
   const element=host.current;if(!element)return;
@@ -171,8 +171,9 @@ export default function RoomScene({wall,wallMode,sofa,floor,lighting,depthOfFiel
    controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,1.12,-.25);controls.enablePan=false;controls.enableDamping=false;controls.minDistance=7;controls.maxDistance=16;controls.minPolarAngle=.38;controls.maxPolarAngle=1.4;controls.minAzimuthAngle=-.14;controls.maxAzimuthAngle=1.23;controls.enableZoom=false;controls.update();controls.saveState();
    const applyWallpaper=()=>{
     const texture=model.muralMat.map;if(!texture)return;
-    const image=texture.image,p=wallpaperPlacement(image.naturalWidth||image.width,image.naturalHeight||image.height,undefined,undefined,modeRef.current);
+    const image=texture.image,p=wallpaperPlacement(image.naturalWidth||image.width,image.naturalHeight||image.height,undefined,undefined,densityRef.current);
     model.mural.scale.set(p.width,p.height,1);
+    texture.wrapS=texture.wrapT=THREE.RepeatWrapping;
     texture.repeat.set(p.repeatX,p.repeatY);texture.offset.set(p.offsetX,p.offsetY);texture.updateMatrix();
     model.mural.visible=true;render();
    };
@@ -229,7 +230,7 @@ export default function RoomScene({wall,wallMode,sofa,floor,lighting,depthOfFiel
   },undefined,()=>{if(!cancelled)callbacks.current.onWallStatus?.('error')});
   return()=>{cancelled=true};
  },[wall]);
- useEffect(()=>{api.current?.applyWallpaper()},[wallMode]);
+ useEffect(()=>{api.current?.applyWallpaper()},[wallDensity]);
  useEffect(()=>{const a=api.current;if(!a)return;a.model.upholstery.color.set(sofa);a.render()},[sofa]);
  useEffect(()=>{const a=api.current;if(!a)return;a.model.updateFloor(floor);a.model.rugMat.color.set(floor==='dark'?0xc9c8c3:0xd4d0c7);a.render()},[floor]);
  useEffect(()=>{api.current?.setLighting(lighting)},[lighting]);
