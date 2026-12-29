@@ -32,4 +32,8 @@ Replace the illustrative photos with verified showroom product photography as it
 ## Design system and 3D studio
 The frontend uses locally bundled Bodoni Moda and Manrope variable fonts, a monochrome interface, a responsive typographic scale, staggered collection layouts and reduced-motion-aware micro-interactions. Product photos retain their original colours.
 
-The interactive room studio is available on Home and Interiors. It lazily loads Three.js near the viewport and renders on demand. Visitors can change three catalogue wallpaper designs, upholstery tones and floor finishes and rotate/zoom the conceptual room. Their chosen look is carried into the enquiry form. Devices without functional WebGL receive a room-image fallback. The model is illustrative, not a dimensional or exact product configurator.
+The interactive room studio is available on Home and Interiors. It lazily loads Three.js near the viewport and renders on demand. Visitors can search and change all 42 catalogue wallpaper designs, upholstery tones and floor finishes and rotate/zoom the conceptual room. Their chosen look is carried into the enquiry form. Devices without functional WebGL receive a room-image fallback. The model is illustrative, not a dimensional or exact product configurator.
+
+The service ribbon scrolls seamlessly and can be paused. It respects reduced-motion preferences. The room studio supports aspect-ratio-correct Fill wall (crop) and Full design (contain) wallpaper mapping, procedural curtain and furniture geometry, generated textile and wood-grain textures, PBR materials, instanced floorboards/rug fringe/foliage, static soft shadow maps, optional depth-of-field post-processing, emissive lamp lighting with a warm-glow mode and a scroll-entry animation. Render updates are demand-driven; depth of field is optional for device performance.
+
+Run `node tests/wallpaper-fit.test.mjs` to verify the wallpaper sizing calculations.
